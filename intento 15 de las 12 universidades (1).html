@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Universidades De diferentes Estados-Países</title>
+<style>
+/* --- FONDO ESTILIZADO AVANZADO (Basado en la referencia visual de image_eaf75e.jpg) --- */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #090f22;
+  /* Combinación de luces radiales y cuadrícula geométrica para eliminar lo plano y neutro */
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(30, 144, 255, 0.18) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(0, 191, 255, 0.12) 0px, transparent 50%),
+    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 30px 30px, 30px 30px;
+  color: #f1f5f9;
+  overflow-x: hidden;
+}
+
+/* --- DECLARACIÓN DE NUEVAS ANIMACIONES GLOBALES --- */
+@keyframes animacionTitulo {
+  0% { opacity: 0; transform: translateY(-40px) scale(0.95); filter: blur(10px); }
+  100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+
+@keyframes entradaLetras {
+  0% { opacity: 0; transform: translateX(-20px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes cargaImagen {
+  0% { opacity: 0; transform: scale(0.9); filter: brightness(0.5); }
+  100% { opacity: 1; transform: scale(1); filter: brightness(1); }
+}
+
+@keyframes flotarElemento {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+  100% { transform: translateY(0px); }
+}
+
+/* --- ENCABEZADO OPTIMIZADO CON ANIMACIÓN --- */
+header {
+  background: linear-gradient(135deg, #001155, #0a1947);
+  color: white;
+  text-align: center;
+  padding: 30px 15px;
+  position: relative;
+  border-bottom: 3px solid #1e90ff;
+  box-shadow: 0 5px 25px rgba(0,0,0,0.5);
+  animation: animacionTitulo 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+header h1 {
+  margin: 0;
+  padding-top: 10px;
+  font-size: 2.2rem;
+  text-shadow: 0 0 15px rgba(0, 191, 255, 0.6);
+  animation: animacionTitulo 1s ease-out;
+}
+header p {
+  margin: 8px 0 0 0;
+  color: #00bfff;
+  font-weight: bold;
+  animation: entradaLetras 1.2s ease-out;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  padding: 25px;
+}
+
+/* --- TARJETAS MODERNIZADAS CON EFECTO DE CRISTAL Y ANIMACIÓN --- */
+.card {
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  text-align: center;
+  padding: 15px;
+  cursor: pointer;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+  transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.4s ease, opacity 0.4s ease;
+  animation: cargaImagen 0.6s ease-out backwards;
+}
+.card h3 {
+  color: #ffffff;
+  margin: 12px 0 4px 0;
+  transition: color 0.3s;
+  animation: entradaLetras 0.8s ease-out;
+}
+.card:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 12px 24px rgba(30, 144, 255, 0.35);
+  background: rgba(255, 255, 255, 0.12);
+  border-color: #00bfff;
+}
+.card:hover h3 {
+  color: #00bfff;
+}
+
+/* Asignación de retraso en cascada para la aparición de las 12 tarjetas */
+.card:nth-child(1)  { animation-delay: 0.1s; }
+.card:nth-child(2)  { animation-delay: 0.15s; }
+.card:nth-child(3)  { animation-delay: 0.2s; }
+.card:nth-child(4)  { animation-delay: 0.25s; }
+.card:nth-child(5)  { animation-delay: 0.3s; }
+.card:nth-child(6)  { animation-delay: 0.35s; }
+.card:nth-child(7)  { animation-delay: 0.4s; }
+.card:nth-child(8)  { animation-delay: 0.45s; }
+.card:nth-child(9)  { animation-delay: 0.5s; }
+.card:nth-child(10) { animation-delay: 0.55s; }
+.card:nth-child(11) { animation-delay: 0.6s; }
+.card:nth-child(12) { animation-delay: 0.65s; }
+
+/* Clase temporal aplicada por JavaScript al hacer clic */
+.card.animando {
+  transform: scale(0.85) rotate(-2deg);
+  opacity: 0;
+}
+
+.card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 8px;
+  transition: transform 0.4s ease;
+}
+.card:hover img {
+  transform: scale(1.02);
+}
+
+/* --- SECCIÓN DETALLE ADAPTADA CON ANIMACIÓN INTEGRAL --- */
+.detalle {
+  display: none;
+  padding: 30px;
+  background: rgba(13, 20, 38, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 16px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+  max-width: 900px;
+  margin: 30px auto;
+  opacity: 0;
+}
+
+/* ANIMACIÓN DE ENTRADA PARA LOS DETALLES */
+@keyframes entradaSuave {
+  from { opacity: 0; transform: translateY(30px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.detalle.activo {
+  display: block;
+  animation: entradaSuave 0.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+.detalle h2 {
+  color: #00bfff;
+  animation: animacionTitulo 0.6s ease forwards;
+}
+.detalle h3 {
+  color: #99FF99;
+  animation: entradaLetras 0.7s ease forwards;
+}
+.detalle p {
+  animation: entradaLetras 0.8s ease forwards;
+  line-height: 1.6;
+  color: #cbd5e1;
+}
+.detalle img {
+  width: 100%;
+  max-height: 380px;
+  object-fit: cover;
+  border-radius: 10px;
+  animation: cargaImagen 0.7s ease forwards;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+}
+
+/* ANIMACIÓN EN LOS BOTONES */
+button {
+  padding: 12px 20px;
+  margin-bottom: 15px;
+  cursor: pointer;
+  border: none;
+  border-radius: 20px;
+  background: #1e90ff;
+  color: white;
+  font-weight: bold;
+  box-shadow: 0 4px 10px rgba(30, 144, 255, 0.3);
+  transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+  animation: cargaImagen 0.5s ease-out;
+}
+button:hover {
+  background: #00bfff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0, 191, 255, 0.5);
+}
+button:active {
+  transform: scale(0.95);
+}
+
+.menu-cont {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 20px 25px;
+  justify-content: center;
+}
+.menu-cont button.cont {
+  background: rgba(30, 144, 255, 0.2);
+  border: 1px solid rgba(30, 144, 255, 0.4);
+  color: #8cc4ff;
+  padding: 10px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  animation: flotarElemento 4s ease-in-out infinite;
+}
+/* Alternancia en los tiempos de flotación de los botones de filtro */
+.menu-cont button.cont:nth-child(2n) { animation-delay: 0.5s; }
+.menu-cont button.cont:nth-child(3n) { animation-delay: 1s; }
+
+.menu-cont button.cont:hover {
+  background: #00bfff;
+  color: white;
+  border-color: #00bfff;
+  transform: translateY(-3px);
+}
+.menu-cont button.cont.active {
+  background: #0b5ed7;
+  color: white;
+  border-color: #00bfff;
+  box-shadow: 0 0 12px rgba(11, 94, 215, 0.6);
+}
+
+/* Estilos del menú desplegable integrado en la cabecera */
+.contMenu1 {
+  width: fit-content; 
+  visibility: hidden; 
+  position: absolute; 
+  z-index: 1000;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.cabMenu {  
+  color: #FFFF66; 
+  background: #0022cc; 
+  width: 180px; 
+  padding: 12px; 
+  cursor: pointer; 
+  border-radius: 6px; 
+  border: 1px solid #FFFF66;
+  text-align: center;
+  font-weight: bold;
+  transition: background 0.2s, transform 0.2s;
+  animation: flotarElemento 5s ease-in-out infinite;
+}
+.cabMenu:hover {
+  background: #0011aa;
+  transform: scale(1.02);
+}
+.itMenuDes {  
+  background: #99FF99; 
+  width: 180px; 
+  padding: 12px; 
+  box-sizing: border-box; 
+  cursor: pointer;
+  transition: transform 0.2s, opacity 0.2s, background-color 0.2s;
+}
+.itMenuDes a { color: #000; text-decoration: none; display: block; width: 100%; font-size: 13px; font-weight: bold; }
+
+/* Clase de animación para los ítems de menú al hacer clic */
+.itMenuDes.animando-menu {
+  transform: scale(0.9) !important;
+  opacity: 0.4;
+}
+
+/* ESTILOS NUEVOS PARA EL COLLAGE DE FOTOS Y SUS ANIMACIONES */
+.collage-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 15px;
+  margin-top: 20px;
+}
+.collage-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 5px 12px rgba(0,0,0,0.5);
+  border: 1px solid rgba(255,255,255,0.1);
+  animation: cargaImagen 0.8s ease-out;
+}
+.collage-item img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.collage-item:hover img {
+  transform: scale(1.1);
+}
+.collage-texto {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+  color: white;
+  padding: 8px 5px;
+  font-size: 12px;
+  text-align: center;
+  font-weight: bold;
+  backdrop-filter: blur(2px);
+}
+
+/* ESTILOS DEL FORMULARIO DE CONTACTO CON ANIMACIÓN DE ENTRADA */
+.contenedor-formulario {
+  background: linear-gradient(135deg, #004d73, #002b47);
+  border: 1px solid rgba(255,255,255,0.15);
+  color: white;
+  padding: 35px;
+  border-radius: 15px;
+  max-width: 500px;
+  margin: 50px auto;
+  box-shadow: 0 12px 24px rgba(0,0,0,0.4);
+  text-align: center;
+  animation: cargaImagen 1s ease-out;
+}
+.contenedor-formulario h2 {
+  margin-top: 0;
+  font-size: 28px;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+  animation: animacionTitulo 0.8s ease;
+}
+.contenedor-formulario p {
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 25px;
+  color: #00bfff;
+  animation: entradaLetras 1s ease;
+}
+.grupo-form {
+  margin-bottom: 15px;
+  text-align: left;
+}
+.grupo-form input, .grupo-form select, .grupo-form textarea {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(0,0,0,0.2);
+  color: white;
+  border-radius: 25px; 
+  box-sizing: border-box;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+.grupo-form input:focus, .grupo-form select:focus, .grupo-form textarea:focus {
+  outline: none;
+  border-color: #00bfff;
+  background: rgba(0,0,0,0.4);
+  box-shadow: 0 0 8px rgba(0, 191, 255, 0.5);
+}
+.grupo-form textarea {
+  border-radius: 15px;
+  resize: vertical;
+}
+.btn-enviar {
+  background-color: #ffffff;
+  color: #006699;
+  border: none;
+  padding: 14px 30px;
+  font-size: 16px;
+  font-weight: bold;
+  border-radius: 25px;
+  cursor: pointer;
+  width: 100%;
+  margin-top: 10px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+.btn-enviar:hover {
+  background-color: #00bfff;
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0, 191, 255, 0.4);
+}
+
+/* ==========================================================================
+   NUEVO ESTILO CREATIVO ADICIONAL - BASADO EN LA IMAGEN (image_eb63a7.jpg)
+   Paleta: Negro Absoluto, Gris Tormenta, Resplandor Lunar y Rojo Amapola
+   ========================================================================== */
+body {
+  background-color: #060608;
+  /* Reemplazo visual: Gradiente radial emulando la Luna Llena arriba a la derecha y destellos amapola abajo a la izquierda */
+  background-image: 
+    radial-gradient(circle at 85% 15%, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.04) 25%, transparent 50%), 
+    radial-gradient(circle at 15% 85%, rgba(204, 0, 0, 0.15) 0%, transparent 55%),
+    linear-gradient(rgba(255, 255, 255, 0.01) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.01) 1px, transparent 1px);
+  background-attachment: fixed;
+  color: #e2e8f0;
+}
+
+header {
+  background: linear-gradient(180deg, #0f0f12, #070709);
+  border-bottom: 3px solid #b30000; /* Borde Rojo Amapola */
+  box-shadow: 0 8px 30px rgba(0,0,0,0.9);
+}
+
+header h1 {
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.4), 0 0 10px rgba(179, 0, 0, 0.5);
+}
+
+header p {
+  color: #ff3333; /* Texto en Rojo Amapola */
+}
+
+/* Ajuste de tarjetas al estilo cristal gótico/oscuro de la imagen */
+.card {
+  background: rgba(20, 20, 25, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.7);
+}
+
+.card:hover {
+  box-shadow: 0 12px 25px rgba(179, 0, 0, 0.45);
+  background: rgba(35, 25, 25, 0.85);
+  border-color: #ff3333;
+}
+
+.card:hover h3 {
+  color: #ff3333;
+}
+
+/* Rediseño de los botones de continentes */
+.menu-cont button.cont {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #cbd5e1;
+}
+
+.menu-cont button.cont:hover {
+  background: #b30000;
+  color: white;
+  border-color: #ff3333;
+}
+
+.menu-cont button.cont.active {
+  background: #800000;
+  border-color: #ff3333;
+  box-shadow: 0 0 15px rgba(179, 0, 0, 0.6);
+}
+
+/* Paneles de detalle integrados a la paleta monocromática + rojo */
+.detalle {
+  background: rgba(10, 10, 13, 0.98);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 20px 45px rgba(0,0,0,0.95);
+}
+
+.detalle h2 {
+  color: #ff3333;
+  text-shadow: 0 0 10px rgba(179, 0, 0, 0.3);
+}
+
+.detalle h3 {
+  color: #ffffff;
+  border-left: 3px solid #b30000;
+  padding-left: 8px;
+}
+
+button {
+  background: #b30000;
+  box-shadow: 0 4px 12px rgba(179, 0, 0, 0.4);
+}
+
+button:hover {
+  background: #ff3333;
+  box-shadow: 0 6px 18px rgba(255, 51, 51, 0.5);
+}
+
+/* Modificaciones del menú desplegable superior */
+.cabMenu {
+  color: #ffffff;
+  background: #121216;
+  border: 1px solid #b30000;
+}
+
+.cabMenu:hover {
+  background: #1a1a22;
+}
+
+.itMenuDes {
+  background: #18181c;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.itMenuDes a {
+  color: #e2e8f0;
+}
+
+/* Formulario de contacto adaptado */
+.contenedor-formulario {
+  background: linear-gradient(135deg, #121216, #070709);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.8);
+}
+
+.contenedor-formulario p {
+  color: #ff3333;
+}
+
+.grupo-form input:focus, .grupo-form select:focus, .grupo-form textarea:focus {
+  border-color: #ff3333;
+  box-shadow: 0 0 10px rgba(255, 51, 51, 0.4);
+}
+
+.btn-enviar {
+  background-color: #b30000;
+  color: white;
+}
+
+.btn-enviar:hover {
+  background-color: #ff3333;
+}
+</style>
+<script>
+// FUNCIÓN MOSTRAR CON ANIMACIÓN PARA LAS TARJETAS
+function mostrar(id){
+  var tarjetaSeleccionada = event.currentTarget;
+  tarjetaSeleccionada.classList.add('animando');
+
+  // Esperamos a que termine la animación visual de la tarjeta antes de cambiar de sección
+  setTimeout(function() {
+    document.getElementById("inicio").style.display="none";
+    document.querySelector(".menu-cont").style.display="none";
+    document.getElementById("contacto").style.display="none";
+    
+    var secciones=document.getElementsByClassName("detalle");
+    for(var i=0;i<secciones.length;i++){
+      secciones[i].classList.remove('activo');
+      secciones[i].style.display="none";
+    }
+    
+    var detalleMostrar = document.getElementById(id);
+    detalleMostrar.style.display="block";
+    // Forzar reflow para que la animación de entrada se ejecute correctamente
+    void detalleMostrar.offsetWidth; 
+    detalleMostrar.classList.add('activo');
+
+    tarjetaSeleccionada.classList.remove('animando');
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }, 400);
+}
+
+// FUNCIÓN DE ANIMACIÓN EXCLUSIVA PARA LOS CLICS EN EL MENÚ DESPLEGABLE
+function mostrarSeccionMenu(id, elemento){
+  elemento.classList.add('animando-menu');
+
+  setTimeout(function() {
+    // Ocultar el menú desplegable visualmente
+    document.getElementById('itMenu1').style.visibility = "hidden";
+
+    document.getElementById("inicio").style.display="none";
+    document.querySelector(".menu-cont").style.display="none";
+    document.getElementById("contacto").style.display="none";
+    
+    var secciones=document.getElementsByClassName("detalle");
+    for(var i=0;i<secciones.length;i++){
+      secciones[i].classList.remove('activo');
+      secciones[i].style.display="none";
+    }
+    
+    var detalleMostrar = document.getElementById(id);
+    detalleMostrar.style.display="block";
+    void detalleMostrar.offsetWidth; 
+    detalleMostrar.classList.add('activo');
+
+    elemento.classList.remove('animando-menu');
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }, 350);
+}
+
+function volver(){
+  // Desvanecer el detalle activo suavemente antes de regresar
+  var detalleActivo = document.querySelector(".detalle.activo");
+  if(detalleActivo) {
+    detalleActivo.style.transition = "opacity 0.3s ease, transform 0.3s ease";
+    detalleActivo.style.opacity = "0";
+    detalleActivo.style.transform = "translateY(20px)";
+  }
+
+  setTimeout(function() {
+    if(detalleActivo) {
+      detalleActivo.classList.remove('activo');
+      detalleActivo.style.display="none";
+      detalleActivo.style.transition = "";
+      detalleActivo.style.opacity = "";
+      detalleActivo.style.transform = "";
+    }
+    
+    document.getElementById("inicio").style.display="grid";
+    document.querySelector(".menu-cont").style.display="flex";
+    document.getElementById("contacto").style.display="block";
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }, 300);
+}
+
+/* Filtrado por continente funcional */
+function filtrarContinente(continent){
+  var cards = document.querySelectorAll('.card');
+  cards.forEach(function(card){
+    var cont = card.getAttribute('data-continent');
+    if(continent === 'todos' || cont === continent){
+      card.style.display = 'block';
+    } else {
+      card.style.display = 'none';
+    }
+  });
+  
+  var btns = document.querySelectorAll('.menu-cont button.cont');
+  btns.forEach(function(b){ b.classList.remove('active'); });
+  var activo = document.getElementById('btn-' + continent);
+  if(activo){ activo.classList.add('active');}
+}
+
+// Funciones del menú desplegable superior
+var itemOrig;
+function despMenu(nombre,sn)
+{
+  var obj = document.getElementById(nombre);
+  if (sn)
+       obj.style.visibility = "visible";
+  else
+       obj.style.visibility = "hidden";
+}
+function destacar(obj, val)
+{
+  if (val)
+       {
+       itemOrig = obj.style.backgroundColor;
+       obj.style.backgroundColor="Aqua";
+       }
+  else
+       obj.style.backgroundColor= itemOrig;
+}
+
+// Validación simple del formulario
+function procesarFormulario(event) {
+  event.preventDefault();
+  alert("¡Muchas gracias! Tu solicitud de información ha sido enviada con éxito.");
+  document.getElementById("formularioContacto").reset();
+}
+</script>
+</head>
+<body>
+
+<header>
+  <div style="position: absolute; top: 15px; left: 20px; text-align: left;">
+    <div id="Menu1" class="cabMenu" onMouseout="despMenu('itMenu1',false)" onMouseover="despMenu('itMenu1',true)">
+     Cabecera del menú
+    </div>
+    <div id="itMenu1" class="contMenu1" onMouseover="despMenu('itMenu1',true)" onMouseout="despMenu('itMenu1',false)">
+        <div id="itMenu11" class="itMenuDes" onMouseover="destacar(this,true)" onMouseout="destacar(this,false)" onclick="mostrarSeccionMenu('sobre-web', this)">
+        <a href="#" onclick="event.preventDefault();">Sobre nuestra página web</a>
+        </div>
+        <div id="itMenu12" class="itMenuDes" onMouseover="destacar(this,true)" onMouseout="destacar(this,false)" onclick="mostrarSeccionMenu('collage-universidades', this)">
+        <a href="#" onclick="event.preventDefault();">Universidades</a>
+        </div>
+        <div id="itMenu13" class="itMenuDes" onMouseover="destacar(this,true)" onMouseout="destacar(this,false)" onclick="mostrarSeccionMenu('acerca-universidades', this)">
+        <a href="#" onclick="event.preventDefault();">Acerca de las Universidades</a>
+        </div>
+    </div>
+  </div>
+
+  <h1>🌎 Universidades De diferentes Estados-Países</h1>
+  <p>Haz clic en una universidad</p>
+</header>
+
+<div class="menu-cont" aria-label="Filtrar por continente">
+  <button class="cont active" id="btn-todos" onclick="filtrarContinente('todos')">Todas</button>
+  <button class="cont" id="btn-europa" onclick="filtrarContinente('europa')">Universidades Europeas</button>
+  <button class="cont" id="btn-america" onclick="filtrarContinente('america')">Universidades Americanas</button>
+  <button class="cont" id="btn-asia" onclick="filtrarContinente('asia')">Universidades de Asia</button>
+  <button class="cont" id="btn-africa" onclick="filtrarContinente('africa')">Universidades de África</button>
+  <button class="cont" id="btn-oceania" onclick="filtrarContinente('oceania')">Universidades de Oceanía</button>
+</div>
+
+<div id="inicio" class="grid">
+
+  <div class="card" data-continent="america" onclick="mostrar('unam')">
+  <img src="https://gaceta.cch.unam.mx/sites/default/files/styles/imagen_articulos_1920x1080/public/2022-09/pag_18a.jpg?h=7de7463f&itok=UV3B0iAM.JPEG" alt="UNAM">
+  <h3>UNAM</h3>
+  </div>
+
+  <div class="card" data-continent="america" onclick="mostrar('harvard')">
+  <img src="https://expopostgrados.com/wp-content/uploads/2023/05/Bienvenida-Expopostgrados.png" alt="Harvard">
+  <h3>Harvard University</h3>
+  </div>
+
+  <div class="card" data-continent="america" onclick="mostrar('tec')">
+  <img src="https://tec.mx/sites/default/files/inline-images/rectoria.jpg" alt="Tec Monterrey">
+  <h3>Tec de Monterrey</h3>
+  </div>
+
+  <div class="card" data-continent="america" onclick="mostrar('puc-chile')">
+  <img src="https://uniconexed.org/wp-content/uploads/2022/02/Pontifica-Universidad-Chile-scaled.jpg" alt="PUC Chile">
+  <h3>PUC Chile</h3>
+  </div>
+
+  <div class="card" data-continent="europa" onclick="mostrar('oxford')">
+  <img src="https://assets-global.website-files.com/620e4101b2ce12a1a6bff0e8/63970d7ce42ea95ba9e92026_oxford-university.jpg" alt="Oxford">
+  <h3>Oxford University</h3>
+  </div>
+
+  <div class="card" data-continent="america" onclick="mostrar('stanford')">
+  <img src="https://wallpaperaccess.com/full/2804951.jpg" alt="Stanford">
+  <h3>Stanford University</h3>
+  </div>
+
+  <div class="card" data-continent="asia" onclick="mostrar('tokyo')">
+  <img src="https://studyabroad.hkust.edu.hk/sites/default/files/styles/crop_thumbnail/public/2022-11/(1208050294)%20University%20of%20Tokyo.jpg?itok=y92UxAMH" alt="University of Tokyo">
+  <h3>University of Tokyo</h3>
+  </div>
+
+  <div class="card" data-continent="america" onclick="mostrar('uba')">
+  <img src="https://statics.eleconomista.com.ar/2021/08/614e5ad172cb8.jpg" alt="UBA Buenos Aires">
+  <h3>UBA Buenos Aires</h3>
+  </div>
+
+  <div class="card" data-continent="asia" onclick="mostrar('peking')">
+  <img src="https://facts.net/wp-content/uploads/2023/09/15-captivating-facts-about-peking-university-1695573947.jpg" alt="Peking University">
+  <h3>Peking University</h3>
+  </div>
+
+  <div class="card" data-continent="europa" onclick="mostrar('sorbonne')">
+  <img src="https://i.pinimg.com/originals/5d/56/cc/5d56cc5769ab1b214f77dcfcc43f27e7.jpg" alt="Sorbonne">
+  <h3>Sorbonne, Francia</h3>
+  </div>
+
+  <div class="card" data-continent="africa" onclick="mostrar('uct-africa')">
+  <img src="https://media.istockphoto.com/id/177400932/es/foto/campus-de-la-universidad-de-cape-town-campo-de-rugby.jpg?s=612x612&w=0&k=20&c=khxSr3ikCnfjog84kXF-n46c8ruaQi77yysoVrGghcc=" alt="UCT Africa">
+  <h3>UCT Africa</h3>
+  </div>
+
+  <div class="card" data-continent="america" onclick="mostrar('udg')">
+  <img src="https://smapse.com/storage/2018/10/explanada-dv.jpg" alt="UDG Guadalajara">
+  <h3>UDG, Guadalajara</h3>
+  </div>
+
+</div>
+
+<div id="sobre-web" class="detalle">
+  <button onclick="volver()">⬅ Volver</button>
+  <h2>Sobre nuestra página web</h2>
+  <p>Bienvenido a nuestra plataforma interactiva diseñada para la exploración global de las instituciones de educación superior más destacadas del planeta.</p>
+  <p>El propósito de este sitio web es centralizar y estructurar datos históricos esenciales, fundadores, años clave y la oferta educativa de las universidades que marcan pauta a nivel internacional. Utilizando tecnologías modernas de diseño responsivo y dinámico, permitimos a estudiantes, investigadores y entusiastas de la academia navegar a través de los continentes de forma intuitiva, fluida y visualmente atractiva.</p>
+  <p>Nuestra misión es inspirar a las futuras generaciones de líderes proporcionándoles un escaparate digital que refleje la grandeza, la cultura y las oportunidades que ofrece el panorama educativo universitario en todo el mundo.</p>
+</div>
+
+<div id="collage-universidades" class="detalle">
+  <button onclick="volver()">⬅ Volver</button>
+  <h2>Collage de Universidades del Mundo</h2>
+  <p>Explora de un vistazo las imponentes fachadas, bibliotecas históricas y campus emblemáticos de las 12 instituciones representadas en nuestro catálogo global:</p>
+  
+  <div class="collage-grid">
+    <div class="collage-item">
+      <img src="https://gaceta.cch.unam.mx/sites/default/files/styles/imagen_articulos_1920x1080/public/2022-09/pag_18a.jpg?h=7de7463f&itok=UV3B0iAM.JPEG" alt="UNAM">
+      <div class="collage-texto">UNAM - México</div>
+    </div>
+    <div class="collage-item">
+      <img src="https://expopostgrados.com/wp-content/uploads/2023/05/Bienvenida-Expopostgrados.png" alt="Harvard">
+      <div class="collage-texto">Harvard University - EUA</div>
+    </div>
+    <div class="collage-item">
+      <img src="https://tec.mx/sites/default/files/inline-images/rectoria.jpg" alt="Tec de Monterrey">
+      <div class="collage-texto">Tec de Monterrey - México</div>
+    </div>
+    <div class="collage-item">
+      <img src="https://uniconexed.org/wp-content/uploads/2022/02/Pontifica-Universidad-Chile-scaled.jpg" alt="PUC Chile">
+      <div class="collage-texto">PUC Chile - Chile</div>
+    </div>
+    <div class="collage-item">
+      <img src="https://assets-global.website-files.com/620e4101b2ce12a1a6bff0e8/63970d7ce42ea95ba9e92026_oxford-university.jpg" alt="Oxford">
+      <div class="collage-texto">University of Oxford - Reino Unido</div>
+    </div>
+    <div class="collage-item">
+      <img src="https://wallpaperaccess.com/full/2804951.jpg" alt="Stanford">
+      <div class="collage-texto">Stanford University - EUA</div>
+    </div>
+    <div class="collage-item">
+      <img src="https://studyabroad.hkust.edu.hk/sites/default/files/styles/crop_thumbnail/public/2022-11/(1208050294)%20University%20of%20Tokyo.jpg?itok=y92UxAMH" alt="University of Tokyo">
+      <div class="collage-texto">University of Tokyo - Japón</div>
+    </div>
+    <div class="collage-item">
+      <img src="https://statics.eleconomista.com.ar/2021/08/614e5ad172cb8.jpg" alt="UBA Buenos Aires">
+      <div class="collage-texto">UBA Buenos Aires - Argentina</div>
+    </div>
+    <div class="collage-item">
+      <img src="https://facts.net/wp-content/uploads/2023/09/15-captivating-facts-about-peking-university-1695573947.jpg" alt="Peking University">
+      <div class="collage-texto">Peking University - China</div>
+    </div>
+    <div class="collage-item">
+      <img src="https://i.pinimg.com/originals/5d/56/cc/5d56cc5769ab1b214f77dcfcc43f27e7.jpg" alt="Sorbonne">
+      <div class="collage-texto">Sorbonne Université - Francia</div>
+    </div>
+    <div class="collage-item">
+      <img src="https://media.istockphoto.com/id/177400932/es/foto/campus-de-la-universidad-de-cape-town-campo-de-rugby.jpg?s=612x612&w=0&k=20&c=khxSr3ikCnfjog84kXF-n46c8ruaQi77yysoVrGghcc=" alt="UCT Africa">
+      <div class="collage-texto">UCT Africa - Sudáfrica</div>
+    </div>
+    <div class="collage-item">
+      <img src="https://smapse.com/storage/2018/10/explanada-dv.jpg" alt="UDG Guadalajara">
+      <div class="collage-texto">UDG - México</div>
+    </div>
+  </div>
+</div>
+
+<div id="acerca-universidades" class="detalle">
+  <button onclick="volver()">⬅ Volver</button>
+  <h2>Acerca de las Universidades del Mundo</h2>
+  <p>Las universidades seleccionadas en esta muestra representan la cumbre del conocimiento humano, la diversidad cultural y la evolución del pensamiento científico e ideológico de la humanidad a través de las eras.</p>
+  
+  <h3>🏛️ Pilares de Historia y Tradición</h3>
+  <p>Instituciones milenarias y centenarias como la <b>Universidad de Oxford</b> (Reino Unido) y la <b>Sorbonne Université</b> (Francia) representan la herencia intelectual de Occidente, evolucionando desde centros clericales medievales hasta transformarse en los núcleos de investigación científica y literaria más influyentes de la era moderna.</p>
+
+  <h3>🔬 Motores de Innovación y Tecnología Mundial</h3>
+  <p>Ubicadas a la vanguardia tecnológica global, universidades como <b>Harvard</b> y <b>Stanford</b> en los Estados Unidos han redefinido el panorama económico y social global, sirviendo como catalizadores directos en la creación de ecosistemas de innovación digital tan masivos como Silicon Valley.</p>
+
+  <h3>🌏 Identidad, Identidad Cultural y Orgullo de América Latina</h3>
+  <p>En nuestra región, macro-universidades públicas y privadas como la <b>UNAM</b>, el <b>Tec de Monterrey</b>, la <b>Universidad de Guadalajara (UDG)</b> en México, la <b>UBA</b> en Argentina y la <b>PUC</b> en Chile demuestrar cómo la educación de excelencia se entrelaza con el compromiso social, el desarrollo industrial, el arte muralista y las políticas públicas esenciales para el progreso continental.</p>
+
+  <h3>🌅 Vanguardia Intelectual de Asia y África</h3>
+  <p>Desde el oriente, la prestigiosa <b>University of Tokyo</b> y <b>Peking University</b> lideran los avances en ciencias exactas y microelectrónica adaptando las herencias culturales de sus naciones. De igual manera, desde el sur del continente africano, la <b>University of Cape Town (UCT Africa)</b> se alza como un bastión histórico de resiliencia social y excelencia médica.</p>
+</div>
+
+<div id="unam" class="detalle">
+  <button onclick="volver()">⬅ Volver</button>
+  <h2>Universidad Nacional Autónoma de México (UNAM)</h2>
+  <img src="https://upload.wikimedia.org/wikipedia/commons/5/5f/UNAM_CU.jpg" alt="UNAM">
+  <p><b>Año de fundación:</b> 1910 (Heredera de la Real y Pontificia Universidad de México fundada en 1551).</p>
+  <p><b>Fundador:</b> Justo Sierra.</p>
+  <p><b>Historia sobre la universidad:</b> Inaugurada formalmente en 1910 dentro de los festejos de la Independencia por decreto presidencial, se constituyó como un proyecto moderno y laico. Obtó su autonomía en 1929, permitiéndole autogobernarse. Ha sido el núcleo cultural, científico e ideológico de México, albergando murales históricos en su campus central (declarado Patrimonio de la Humanidad por la UNESCO).</p>
+  <p><b>Carreras que ofrece:</b> Medicina, Derecho, Ingeniería Civil, Arquitectura, Ciencias de la Computación, Psicología, Actuaría, Relaciones Internacionales, Artes Visuales y Filosofía.</p>
+</div>
+
+<div id="harvard" class="detalle">
+  <button onclick="volver()">⬅ Volver</button>
+  <h2>Harvard University</h2>
+  <img src="https://upload.wikimedia.org/wikipedia/commons/7/7e/Harvard_University_Widener_Library.jpg" alt="Harvard">
+  <p><b>Año de fundación:</b> 1636.</p>
+  <p><b>Fundador:</b> La Gran y General Corte de la Colonia de la Bahía de Massachusetts (Nombrada en honor a su primer benefactor, John Harvard).</p>
+  <p><b>Historia sobre la universidad:</b> Es la institución de educación superior más antigua de los Estados Unidos. Inicialmente establecida para educar a clérigos puritanos, evolucionó durante el siglo XIX bajo una influencia más liberal e inclusiva. Se convirtió en un gigante global de la investigación con la mayor dotación financiera académica del mundo.</p>
+  <p><b>Carreras que ofrece:</b> Economía, Ciencias Políticas, Ciencias de la Computación, Medicina, Derecho, Administración de Empresas (MBA), Historia, Física y Literatura Comparada.</p>
+</div>
+
+<div id="tec" class="detalle">
+  <button onclick="volver()">⬅ Volver</button>
+  <h2>Tecnológico de Monterrey</h2>
+  <img src="https://upload.wikimedia.org/wikipedia/commons/0/0c/Tec_de_Monterrey.jpg" alt="Tec Monterrey">
+  <p><b>Año de fundación:</b> 1943.</p>
+  <p><b>Fundador:</b> Eugenio Garza Sada y un destacado grupo de empresarios locales.</p>
+  <p><b>Historia sobre la universidad:</b> Nació con la visión de capacitar técnicos y líderes de alto nivel que impulsaran el desarrollo industrial de Monterrey. Su modelo, inspirado en instituciones estadounidenses, priorizó la práctica y el emprendimiento. Hoy cuenta con una extensa red de campus interconectados en todo México y un reconocido enfoque global.</p>
+  <p><b>Carreras que ofrece:</b> Ingeniería Mecatrónica, Negocios Internacionales, Tecnologías de Información, Medicina y Cirugía, Animación y Arte Digital, Biotecnología y Finanzas.</p>
+</div>
+
+<div id="puc-chile" class="detalle">
+  <button onclick="volver()">⬅ Volver</button>
+  <h2>Pontificia Universidad Católica de Chile</h2>
+  <img src="https://upload.wikimedia.org/wikipedia/commons/6/6a/PUC_Chile.jpg" alt="PUC Chile">
+  <p><b>Año de fundación:</b> 1888.</p>
+  <p><b>Fundador:</b> Monseñor Mariano Casanova, Arzobispo de Santiago.</p>
+  <p><b>Historia sobre la universidad:</b> Creada para ofrecer una formación académica rigurosa combinada con valores cristianos en medio de la transición moderna del país. Con los años, se consolidó como una de las universidades líderes en investigación dentro de América Latina gracias a su alta producción científica y su profunda injerencia en el debate y políticas públicas chilenas.</p>
+  <p><b>Carreras que ofrece:</b> Ingeniería Comercial, Medicina, Derecho, Arquitectura, Sociología, Agronomía, Periodismo, Astronomía e Ingeniería Civil.</p>
+</div>
+
+<div id="oxford" class="detalle">
+  <button onclick="volver()">⬅ Volver</button>
+  <h2>University of Oxford</h2>
+  <img src="https://assets-global.website-files.com/620e4101b2ce12a1a6bff0e8/63970d7ce42ea95ba9e92026_oxford-university.jpg" alt="Oxford">
+  <p><b>Año de fundación:</b> Cerca de 1096.</p>
+  <p><b>Fundador:</b> No tiene un fundador único; surgió de la agrupación de escuelas clericales preexistentes.</p>
+  <p><b>Historia sobre la universidad:</b> Es la universidad más antigua del mundo angloparlante. Su crecimiento se disparó en 1167 cuando Enrique II prohibió a los estudiantes ingleses asistir a la Universidad de París. Está conformada por 39 *colleges* autónomos y su sistema de tutorías personalizadas la ha convertido en cuna de líderes globales y premios Nobel.</p>
+  <p><b>Carreras que ofrece:</b> Filosofía, Política y Economía (PPE), Matemáticas, Derecho, Medicina, Arqueología, Historia, Literatura Inglesa y Ciencias de la Tierra.</p>
+</div>
+
+<div id="stanford" class="detalle">
+  <button onclick="volver()">⬅ Volver</button>
+  <h2>Stanford University</h2>
+  <img src="https://upload.wikimedia.org/wikipedia/commons/4/4b/Stanford_University.jpg" alt="Stanford">
+  <p><b>Año de fundación:</b> 1885 (Abrió sus puertas en 1891).</p>
+  <p><b>Fundador:</b> El magnate ferroviario y exgobernador Leland Stanford junto a su esposa Jane Stanford.</p>
+  <p><b>Historia sobre la universidad:</b> Fundada en memoria de su único hijo, Leland Stanford Jr., quien murió de fiebre tifoidea. Los fundadores diseñaron un campus mixto y laico enfocado en la utilidad práctica para la región del oeste americano. A mediados del siglo XX jugó un papel decisivo en la gestación y el desarrollo tecnológico de Silicon Valley.</p>
+  <p><b>Carreras que ofrece:</b> Ingeniería Informática (Computer Science), Bioingeniería, Ingeniería Eléctrica, Economía, Psicología, Ciencias de los Datos y Gestión del Diseño.</p>
+</div>
+
+<div id="tokyo" class="detalle">
+  <button onclick="volver()">⬅ Volver</button>
+  <h2>University of Tokyo</h2>
+  <img src="https://studyabroad.hkust.edu.hk/sites/default/files/styles/crop_thumbnail/public/2022-11/(1208050294)%20University%20of%20Tokyo.jpg?itok=y92UxAMH" alt="Tokyo">
+  <p><b>Año de fundación:</b> 1877.</p>
+  <p><b>Fundador:</b> El Gobierno Imperial de la era Meiji.</p>
+  <p><b>Historia sobre la universidad:</b> Nació de la fusión de varias instituciones gubernamentales de medicina y estudios occidentales antiguos como parte de los esfuerzos de Japón por modernizarse. Conocida popularmente como "Todai", es el centro intelectual superior más prestigioso de Japón y de donde egresan gran parte de sus mandatarios políticos.</p>
+  <p><b>Carreras que ofrece:</b> Ingeniería Aeroespacial, Física Cuántica, Medicina, Derecho, Estudios Asiáticos, Economía, Ciencias de los Materiales y Farmacia.</p>
+</div>
+
+<div id="uba" class="detalle">
+  <button onclick="volver()">⬅ Volver</button>
+  <h2>UBA Buenos Aires</h2>
+  <img src="https://statics.eleconomista.com.ar/2021/08/614e5ad172cb8.jpg" alt="UBA Buenos Aires">
+  <p><b>Año de fundación:</b> 1821.</p>
+  <p><b>Fundador:</b> El Gobernador Martín Rodríguez y el sacerdote Antonio Sáenz (primer rector).</p>
+  <p><b>Historia sobre la universidad:</b> Instituida tras el proceso de independencia argentino para organizar los estudios superiores de la nación. Adoptó los principios de la histórica Reforma Universitaria de 1918, promoviendo la gratuidad total en el grado y un sistema de autogobierno tripartito. De sus aulas han salido 5 premios Nobel de la región.</p>
+  <p><b>Carreras que ofrece:</b> Medicina, Abogacía, Psicología, Arquitectura, Ciencias de la Computación, Contador Público, Ingeniería Química y Filosofía.</p>
+</div>
+
+<div id="peking" class="detalle">
+  <button onclick="volver()">⬅ Volver</button>
+  <h2>Peking University</h2>
+  <img src="https://facts.net/wp-content/uploads/2023/09/15-captivating-facts-about-peking-university-1695573947.jpg" alt="Peking University">
+  <p><b>Año de fundación:</b> 1898.</p>
+  <p><b>Fundador:</b> El Emperador Guangxu (Bajo el nombre inicial de Universidad Imperial de Pekín).</p>
+  <p><b>Historia sobre la universidad:</b> Reemplazó a la tradicional academia imperial antigua con la meta de modernizar drásticanete la estructura académica de China. Ha sido el epicentro de hitos ideológicos fundamentales del país asiático, incluyendo el influyente Movimiento del Cuatro de Mayo en 1919. Su campus destaca por incorporar jardines dinásticos tradicionales.</p>
+  <p><b>Carreras que ofrece:</b> Lengua y Literatura China, Relaciones Internacionales, Química Molecular, Matemáticas Puras, Microelectrónica, Finanzas y Filosofía.</p>
+</div>
+
+<div id="sorbonne" class="detalle">
+  <button onclick="volver()">⬅ Volver</button>
+  <h2>Sorbonne Université</h2>
+  <img src="https://i.pinimg.com/originals/5d/56/cc/5d56cc5769ab1b214f77dcfcc43f27e7.jpg" alt="Sorbonne">
+  <p><b>Año de fundación:</b> 1257 (Colegio medieval original).</p>
+  <p><b>Fundador:</b> Robert de Sorbon (Con el respaldo del rey medieval Luis IX).</p>
+  <p><b>Historia sobre la universidad:</b> Inicialmente concebida como una escuela de teología ligada a la Universidad de París antigua, se transformó en un símbolo mundial de las artes y las letras francesas. En 2018, se reconstituyó formalmente combinando la renombrada Universidad de París-Sorbonne (Letras) con la Pierre y Marie Curie (Ciencias y Medicina).</p>
+  <p><b>Carreras que ofrece:</b> Literatura Francesa, Historia del Arte, Filosofía, Medicina, Física de Partículas, Biología Marina y Matemáticas Avanzadas.</p>
+</div>
+
+<div id="uct-africa" class="detalle">
+  <button onclick="volver()">⬅ Volver</button>
+  <h2>UCT Africa (University of Cape Town)</h2>
+  <img src="https://media.istockphoto.com/id/177400932/es/foto/campus-de-la-universidad-de-cape-town-campo-de-rugby.jpg?s=612x612&w=0&k=20&c=khxSr3ikCnfjog84kXF-n46c8ruaQi77yysoVrGghcc=" alt="UCT Africa">
+  <p><b>Año de fundación:</b> 1829.</p>
+  <p><b>Fundador:</b> Líderes de las comunidades coloniales británica y holandesa (Como el South African College).</p>
+  <p><b>Historia sobre la universidad:</b> Es la institución universitaria activa más antigua de Sudáfrica. Durante los años de segregación racial, destacó como un bastión de resistencia y oposición interna contra las políticas del Apartheid. Sus hospitales universitarios albergaron el primer trasplante de corazón de éxito del mundo.</p>
+  <p><b>Carreras que ofrece:</b> Estudios de Desarrollo, Ingeniería de Minas, Ciencias Ambientales, Medicina, Derecho Internacional y Economía de Mercados Emergentes.</p>
+</div>
+
+<div id="udg" class="detalle">
+  <button onclick="volver()">⬅ Volver</button>
+  <h2>Universidad de Guadalajara (UDG)</h2>
+  <img src="https://smapse.com/storage/2018/10/explanada-dv.jpg" alt="UDG Guadalajara">
+  <p><b>Año de fundación:</b> 1792 (Abrió la Real Universidad de Guadalajara).</p>
+  <p><b>Fundador:</b> Fray Antonio Alcalde y Barriga (Obispo de Guadalajara).</p>
+  <p><b>Historia sobre la universidad:</b> Fundada originalmente bajo autorización real de Carlos IV, cerró y reabrió varias veces durante los conflictos del siglo XIX. En 1925 se refundó formalmente de manera laica y moderna. En la década de 1990 cambió radicalmente a una estructura descentralizada de Red Universitaria, abriendo centros regionales en todo Jalisco.</p>
+  <p><b>Carreras que ofrece:</b> Medicina, Abogado, Arquitectura, Ingeniería en Computación, Negocios Internacionales, Cirujano Dentista y Medicina Veterinaria.</p>
+</div>
+
+<div id="contacto" class="contenedor-formulario">
+  <h2>Hola, ¿podemos ayudarte?</h2>
+  <p>¡Solicita información!</p>
+  <form id="formularioContacto" onsubmit="procesarFormulario(event)">
+    <div class="grupo-form">
+      <input type="text" id="nombre" placeholder="Nombre(s)" required>
+    </div>
+    <div class="grupo-form">
+      <input type="text" id="apellido" placeholder="Apellido(s)" required>
+    </div>
+    <div class="grupo-form">
+      <input type="email" id="email" placeholder="E-mail (captura uno de uso personal)" required>
+    </div>
+    <div class="grupo-form">
+      <input type="tel" id="celular" placeholder="Celular (10 dígitos)" pattern="[0-9]{10}" required>
+    </div>
+    <div class="grupo-form">
+      <select id="programa" required>
+        <option value="" disabled selected>Programa académico de tu interés</option>
+        <option value="licenciatura">Licenciatura / Pregrado</option>
+        <option value="maestria">Maestría / Posgrado</option>
+        <option value="doctorado">Doctorado</option>
+        <option value="intercambio">Intercambio Internacional</option>
+      </select>
+    </div>
+    <div class="grupo-form">
+      <textarea id="informacion" rows="4" placeholder="¿Más información?"></textarea>
+    </div>
+    <button type="submit" class="btn-enviar">Enviar Solicitud</button>
+  </form>
+</div>
+
+</body>
+</html>
